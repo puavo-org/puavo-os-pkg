@@ -10,37 +10,37 @@ amsd_links='
   /etc/default/amsd
   /etc/default/amsd_rev
   /etc/default/cpqIde
-  /etc/default/cpqScsi
   /etc/default/cpqiScsi
+  /etc/default/cpqScsi
   /etc/default/mr_cpqScsi
   /etc/default/smad
   /etc/default/smad_rev
-  /lib/systemd/system/ahslog.service
-  /lib/systemd/system/amsd.service
-  /lib/systemd/system/amsd_rev.service
-  /lib/systemd/system/cpqFca.service
-  /lib/systemd/system/cpqFca_rev.service
-  /lib/systemd/system/cpqIde.service
-  /lib/systemd/system/cpqIde_rev.service
-  /lib/systemd/system/cpqScsi.service
-  /lib/systemd/system/cpqScsi_rev.service
-  /lib/systemd/system/cpqiScsi.service
-  /lib/systemd/system/mr_cpqScsi.service
-  /lib/systemd/system/mr_cpqScsi_rev.service
-  /lib/systemd/system/smad.service
-  /lib/systemd/system/smad_rev.service
-  /lib/udev/rules.d/81-cpqFca.rules
-  /lib/udev/rules.d/81-cpqiScsi.rules
   /sbin/ahslog
   /sbin/amsd
   /sbin/amsd_rev
   /sbin/cpqFca
   /sbin/cpqIde
-  /sbin/cpqScsi
   /sbin/cpqiScsi
+  /sbin/cpqScsi
   /sbin/mr_cpqScsi
   /sbin/smad
   /sbin/smad_rev
+  /usr/lib/systemd/system/ahslog.service
+  /usr/lib/systemd/system/amsd_rev.service
+  /usr/lib/systemd/system/amsd.service
+  /usr/lib/systemd/system/cpqFca_rev.service
+  /usr/lib/systemd/system/cpqFca.service
+  /usr/lib/systemd/system/cpqIde_rev.service
+  /usr/lib/systemd/system/cpqIde.service
+  /usr/lib/systemd/system/cpqiScsi.service
+  /usr/lib/systemd/system/cpqScsi_rev.service
+  /usr/lib/systemd/system/cpqScsi.service
+  /usr/lib/systemd/system/mr_cpqScsi_rev.service
+  /usr/lib/systemd/system/mr_cpqScsi.service
+  /usr/lib/systemd/system/smad_rev.service
+  /usr/lib/systemd/system/smad.service
+  /usr/lib/udev/rules.d/81-cpqFca.rules
+  /usr/lib/udev/rules.d/81-cpqiScsi.rules
   /usr/share/amsd/amsd.license
   /usr/share/man/man1/ahslog.1m.gz
   /usr/share/man/man1/smad.1m.gz
