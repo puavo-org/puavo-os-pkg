@@ -54,7 +54,24 @@ EOF
         # KTP Controller has been stopped. Now it's our responsibility
         # to ensure it gets restarted when the package gets
         # reinstalled.
-        :
+        #
+        # And we do it by spawning a transient restarter. Just
+        # terminating the current desktop session of the puavo-ers is
+        # the simplest and most robust method; nodm autologin will
+        # take care of starting the whole ERS stack. But this does not
+        # happen until ktp-controller is available.
+        systemd-run \
+          --unit=restart-ktp-controller-after-install.service \
+          --property=SyslogIdentifier=restart-ktp-controller-after-install \
+          /bin/sh -c '
+echo "Started KTP Controller restarter." >&2
+# Could have used `notifywait -r -e create --include "\.installed$" /images/puavo-pkg/root/packages/ktp-controller/`, but sleep check is more robust.
+until sleep 30 && [ -x /opt/ktp-controller/ktp-controller ]; do
+  echo "Waiting for /opt/ktp-controller/ktp-controller to appear..." >&2
+done
+echo "Terminating the current puavo-ers session to restart KTP Controller ..." >&2
+loginctl terminate-user puavo-ers
+'
       else
         echo 'ktp-controller is running, will not unconfigure' >&2
         # 4 == application is busy
