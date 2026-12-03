@@ -39,13 +39,27 @@ EOF
 EOF
     ;;
   unconfigure)
-    # All executables under /opt/ktp-controller/ are ours; if they
-    # are running, we cannot remove anything: the package is still
-    # in use.
+    # All executables under /opt/ktp-controller/ are ours; if they are
+    # running, then we *probably* cannot remove anything: the package
+    # is still in use.
     if pgrep -f '^/opt/ktp-controller/' > /dev/null 2>&1; then
-      echo 'ktp-controller is running, will not unconfigure' >&2
-      # 4 == application is busy
-      exit 4
+
+      # KTP Controller is idleness aware since v0.11.0; if the status
+      # report reliably tells us that it's idle, then we can safely
+      # stop the current KTP Controller for a short period of time and
+      # then restart it. But this will be done only in Abitti2 ERS
+      # mode, which nowadays means KTP Controller managed ERS.
+      ers_mode=$(puavo-conf puavo.ers.mode || true)
+      if [ "${ers_mode}" = 'abitti2server' ] && sudo -u puavo-ers -i /opt/ktp-controller/ktp-controller shutdown-wait --when-reliably-idle --status-timeout 5; then
+        # KTP Controller has been stopped. Now it's our responsibility
+        # to ensure it gets restarted when the package gets
+        # reinstalled.
+        :
+      else
+        echo 'ktp-controller is running, will not unconfigure' >&2
+        # 4 == application is busy
+        exit 4
+      fi
     fi
 
     rm -f /etc/sudoers.d/ktp-controller /opt/ktp-controller /etc/logrotate.d/ktp-controller /etc/rsyslog.d/ktp-controller.conf
