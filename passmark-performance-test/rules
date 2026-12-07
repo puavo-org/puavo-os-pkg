@@ -26,7 +26,7 @@ case "${command}" in
 
   download)
     upstream_pack=$1
-    download_url='https://www.passmark.com/downloads/PerformanceTest_Linux_x86-64.zip'
+    download_url='https://www.passmark.com/downloads/PerformanceTest_Linux_x86-64_V11.zip'
     wget --user-agent='Puavo OS Advanced Robotics' \
          --no-use-server-timestamps                \
          --no-cookies                              \
