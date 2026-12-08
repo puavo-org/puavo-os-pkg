@@ -1,5 +1,5 @@
 name puavo-firmware-bookworm
-package-id 060b4f9cab963f3df03a15e062380ec0
+package-id dd3d5d875eff709af0f19f9fb1ea3ee8
 pkg-format 2
-timestamp 2026-11-16T13:11:42+02:00
-version 5
+timestamp 2026-12-08T12:05:20+02:00
+version 6
