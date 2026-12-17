@@ -1,5 +1,5 @@
 name bitwarden-cli
-package-id 131cbc2ad7d5e2a3390ddce0ecff0e0d
+package-id 11f3a19698394bbfbd74276c1003a3a5
 pkg-format 2
-timestamp 2026-11-20T12:16:21+02:00
-version 56
+timestamp 2026-12-14T12:27:21+02:00
+version 58

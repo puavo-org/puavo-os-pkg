@@ -1,5 +1,5 @@
 name balena-etcher
-package-id 5f9be4824746eb6045081a47d8696e38
+package-id db3bc9f2fdb058b1fc8863042c55b4cf
 pkg-format 2
-timestamp 2026-10-30T12:26:16+02:00
-version 7
+timestamp 2026-12-14T12:13:08+02:00
+version 8

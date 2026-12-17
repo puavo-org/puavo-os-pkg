@@ -8,8 +8,9 @@ shift
 case "${command}" in
   configure)
     upstream_dir=$1
-    ln -fns "${upstream_dir}/balenaEtcher-linux-x64/balena-etcher" /usr/local/bin/balena-etcher
-    ln -fns "${upstream_dir}/balenaEtcher-linux-x64/balena-etcher.png" /usr/share/icons/balena-etcher.png
+    ln -fns "${upstream_dir}/Etcher-linux-x64/etcher" /usr/local/bin/balena-etcher
+    ln -fns "${upstream_dir}/Etcher-linux-x64/etcher" /usr/local/bin/etcher
+    ln -fns "${upstream_dir}/Etcher-linux-x64/balena-etcher.png" /usr/share/icons/balena-etcher.png
 
     cat <<'EOF' > /usr/share/applications/balena-etcher.desktop
 [Desktop Entry]
@@ -25,6 +26,7 @@ EOF
     ;;
   unconfigure)
     rm -f /usr/local/bin/balena-etcher \
+          /usr/local/bin/etcher \
           /usr/share/applications/balena-etcher.desktop \
           /usr/share/icons/balena-etcher.png
     ;;
@@ -32,9 +34,9 @@ EOF
     upstream_pack=$1
     upstream_dir=$2
     unzip -q -d "$upstream_dir" "$upstream_pack"
-    chmod 755 "${upstream_dir}/balenaEtcher-linux-x64"
-    chmod 755 "${upstream_dir}/balenaEtcher-linux-x64/balena-etcher"
-    cp -p balena-etcher.png "$upstream_dir/balenaEtcher-linux-x64"
+    chmod 755 "${upstream_dir}/Etcher-linux-x64"
+    chmod 755 "${upstream_dir}/Etcher-linux-x64/etcher"
+    cp -p balena-etcher.png "$upstream_dir/Etcher-linux-x64"
     ;;
   *)
     ;;
