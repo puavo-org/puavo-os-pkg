@@ -53,7 +53,8 @@ EOF
       if [[ "${ers_mode}" = abitti2server* ]] && sudo -u puavo-ers -i /opt/ktp-controller/ktp-controller shutdown-wait --when-reliably-idle --status-timeout 5; then
         # KTP Controller has been stopped. Now it's our responsibility
         # to ensure it gets restarted when the package gets
-        # reinstalled.
+        # reinstalled. And that's what /usr/bin/puavo-ers-startup
+        # does: it keeps KTP Controller running forever.
         :
       else
         echo 'ktp-controller is running, will not unconfigure' >&2
