@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 set -eu
 
@@ -50,7 +50,7 @@ EOF
       # then restart it. But this will be done only in Abitti2 ERS
       # mode, which nowadays means KTP Controller managed ERS.
       ers_mode=$(puavo-conf puavo.ers.mode || true)
-      if [ "${ers_mode}" = 'abitti2server' ] && sudo -u puavo-ers -i /opt/ktp-controller/ktp-controller shutdown-wait --when-reliably-idle --status-timeout 5; then
+      if [[ "${ers_mode}" = abitti2server* ]] && sudo -u puavo-ers -i /opt/ktp-controller/ktp-controller shutdown-wait --when-reliably-idle --status-timeout 5; then
         # KTP Controller has been stopped. Now it's our responsibility
         # to ensure it gets restarted when the package gets
         # reinstalled.
