@@ -23,6 +23,7 @@ Exec=/opt/nextcloud-desktop/nextcloud-desktop.AppImage
 Type=Application
 Terminal=false
 Icon=nextcloud-desktop
+StartupWMClass=Nextcloud
 StartupNotify=true
 Categories=Internet;
 EOF
