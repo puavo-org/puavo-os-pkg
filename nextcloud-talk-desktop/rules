@@ -19,6 +19,7 @@ Exec=/usr/bin/nextcloud-talk
 Type=Application
 Terminal=false
 Icon=/usr/share/icons/nextcloud-talk.png
+StartupWMClass=Nextcloud Talk
 StartupNotify=true
 Categories=Internet;
 EOF
